@@ -1,0 +1,64 @@
+.footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #868585;
+  width: 100%;
+  padding: 40px 20px; /* height yerine padding kullanmak daha esnek */
+  box-sizing: border-box;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo p {
+  color: #171717;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.footer-menu {
+  list-style: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-menu li {
+  color: white;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 16px;
+}
+
+.contact-head {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: white;
+}
+
+.contact p {
+  margin: 2px 0;
+  color: black;
+}
+
+.contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact li {
+  color: white;
+}

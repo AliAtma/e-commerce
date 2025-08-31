@@ -1,0 +1,28 @@
+.item-container{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin: 2em;
+}
+
+.item-card{    
+    margin: 1em;
+    max-width: 12em;
+    background-color: #fff;
+    padding: 2em;
+    box-shadow: 0 5px 5px #e1e1e1;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.item-card img {
+    max-width: 100%;
+    height: auto;
+    max-height: 150px; /* Görsellerin taşmasını engelle */
+    object-fit: contain; /* Görselin içeri sığmasını sağla */
+    display: block;
+    margin: 0 auto; /* Ortalamak için */
+}
+
+.item-header{
+    display: flex;
+    justify-content: center;
+}

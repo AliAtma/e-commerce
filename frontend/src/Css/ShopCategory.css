@@ -1,0 +1,9 @@
+.item-box{
+    display: flex;
+    flex-direction: column;
+}
+
+.category-header{
+    display: flex;
+    justify-content: center;
+}

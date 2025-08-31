@@ -1,0 +1,43 @@
+.cart-container{
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin: 2em;
+}
+
+.cart-card{
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.cart-line img{
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.cart-line h3{
+    margin: 0;
+    font-size: 1.1em;
+    flex: 1;
+}
+
+.cart-line p{
+    margin: 0 1em 0 0;
+    font-weight: bold;
+}
+
+.sepet {
+    display: flex;
+    justify-content: center;
+}
+
+.total-pay{
+    display: flex;
+    justify-content: flex-end;
+    font-family: 'Times New Roman', Times, serif;
+}
