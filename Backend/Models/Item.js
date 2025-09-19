@@ -10,7 +10,7 @@ const ItemInfo = new mongoose.Schema({
     oldprice: Number,
     price: Number,
     category: String,
-    size: String
+    item : [{size: String, value: Number}]
 })
 
 const ItemModel = mongoose.model("item", ItemInfo)

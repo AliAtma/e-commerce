@@ -5,6 +5,7 @@ const app = express();
 const AccountModel = require('./Models/Account.js')
 const ItemModel = require('./Models/Item.js');
 const CartModel = require('./Models/Cart.js');
+const ReviewsModel = require('./Models/Reviews.js');
 
 app.use(cors());
 app.use(express.json());
@@ -27,7 +28,7 @@ app.post('/add' , (req, res) => {
 
 app.post('/addCart/:id', async(req, res) => {
     const {id} = req.params;
-    
+    const {size}= req.body;
     try {
         const product = await ItemModel.findById(id)
         if(!product){
@@ -40,7 +41,7 @@ app.post('/addCart/:id', async(req, res) => {
         name: product.name,
         price: product.price,
         piece: 1,
-        size: Option.size
+        size: size
     });
     
     res.json(cartItem)
@@ -50,8 +51,8 @@ app.post('/addCart/:id', async(req, res) => {
     }
 });
 
-app.post('/addItem', (req, res) => {
-    const {image,image1,image2,image3,image4, name, price, category, size} = req.body
+/* app.post('/addItem', (req, res) => {
+    const {image,image1,image2,image3,image4, name, price, category, item} = req.body
     ItemModel.create({
         image: image,
         image1: image1,
@@ -61,11 +62,73 @@ app.post('/addItem', (req, res) => {
         name: name,
         price: price,
         category: category,
-        size: size
+        item
+    })
+    .then(result => {
+        const piece = 0;
+        if(result){
+            if(result.name === name && result.item.size === item.size){
+                piece += 1;
+                result.item.value = piece;
+                res.json(result)
+            }
+        }})
+    .catch(err => res.json(err))
+})
+ */
+app.post('/addReviews/:id', (req,res) =>{
+    const {id} = req.params
+    const {name, point, reviews} = req.body
+    ReviewsModel.create({
+        productId: id,
+        name,
+        point,
+        reviews
     })
     .then(result => res.json(result))
     .catch(err => res.json(err))
+})
 
+app.post('/addItem', async (req, res) => {
+    try{
+    const {image,image1,image2,image3,image4, name, price, category, item} = req.body
+    const size = item[0].size
+    let product = await ItemModel.findOne({name: name})
+
+    if(product){
+        const sizeFind =product.item.find(i => i.size === size)
+        
+        if(sizeFind){
+            product = await ItemModel.findOneAndUpdate(
+                {_id: product._id, "item.size": size},
+                {$inc: {"item.$.value": 1} },
+                {new: true}
+            )
+        }else{
+            product = await ItemModel.findByIdAndUpdate(
+                product._id,
+                {$push: {item: {size: size, value:1}}},
+                {new: true}
+            )
+        }
+        return res.json(product)
+    }else{
+        const newItem = await ItemModel.create({
+            image,
+            image1,
+            image2,
+            image3,
+            image4,
+            name,
+            price,
+            category,
+            item
+        })
+        return res.json(newItem)
+    }
+    }catch (err) {
+        console.error(err)
+    }
 })
 
 app.post('/login', (req, res) => {
@@ -97,6 +160,12 @@ app.get('/getItem', async (req, res)=>{
 app.get('/getCart', async (req, res) => {
     const carts = await CartModel.find();
     res.json(carts)
+})
+
+app.get('/getReviews/:id', async (req, res) => {
+    const {id} = req.params
+    const rev = await ReviewsModel.find({productId: id});
+    res.json(rev)
 })
 
 app.put('/updateCart/:id', (req, res) =>{
